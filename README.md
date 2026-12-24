@@ -1,6 +1,6 @@
 # Spottable Marketplace MCP
 
-Search Facebook Marketplace, inspect listings and photos, and run AI deal and scam checks directly inside **Claude Code**, **Claude Desktop**, **ChatGPT**, **Codex**, **Cursor**, **OpenCode**, and **Pi**.
+Search Facebook Marketplace, inspect listings and photos, and run AI deal and scam checks directly inside **Claude**, **Claude Code**, **ChatGPT**, **Google Antigravity**, **Codex**, **Cursor**, **OpenCode**, and **Pi**.
 
 - **Remote MCP Endpoint:** `https://api.spottableapp.com/v1/mcp`
 - **Transport:** Streamable HTTP (`POST`) with OAuth 2.1 + PKCE + Dynamic Client Registration
@@ -10,9 +10,25 @@ Search Facebook Marketplace, inspect listings and photos, and run AI deal and sc
 
 ## Quick Setup
 
+### Google Antigravity (Plugin or MCP Config)
+Install this repository as an Antigravity plugin (includes `mcp_config.json` and the `spottable-marketplace` workflow skill):
+```bash
+agy plugin install https://github.com/dannolan/spottable-mcp
+```
+Or add the remote server directly to `~/.gemini/config/mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "spottable": {
+      "url": "https://api.spottableapp.com/v1/mcp"
+    }
+  }
+}
+```
+
 ### Claude Code
 ```bash
-claude mcp add --transport http spottable https://api.spottableapp.com/v1/mcp
+claude mcp add --transport http --scope user spottable https://api.spottableapp.com/v1/mcp
 ```
 
 ### Cursor / Generic Streamable HTTP MCP Client
@@ -29,7 +45,7 @@ claude mcp add --transport http spottable https://api.spottableapp.com/v1/mcp
 ### ChatGPT / Claude Desktop
 Add a custom remote MCP connector pointing to `https://api.spottableapp.com/v1/mcp` and approve the OAuth prompt in your Spottable account.
 
-## Available Tools (Read-Only)
+## Available Tools
 
 | Tool | What it does | Credit usage |
 |---|---|---|
@@ -39,6 +55,7 @@ Add a custom remote MCP connector pointing to `https://api.spottableapp.com/v1/m
 | `get_listings` | Batch-inspect 2 to 10 listings | 1 credit per unique listing |
 | `get_listing_photos` | Fetch the full photo set for one listing | 1 credit |
 | `analyze_listing` | Run Spottable Deep Dive (local comps, condition/photo check, scam risk flags and draft message) | 1 credit (cached hits free) |
+| `submit_feedback` | Send private product feedback, bug reports or feature requests to the Spottable team | Free |
 
 ## Access & Pricing
 

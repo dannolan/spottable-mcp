@@ -1,0 +1,12 @@
+{
+  "name": "spottable",
+  "version": "1.1.0",
+  "description": "Search Facebook Marketplace, inspect listings and photos, and run local price-comp and scam checks over Spottable's remote OAuth MCP server.",
+  "logo": "assets/logo.webp",
+  "author": {
+    "name": "Harbourside Apps",
+    "url": "https://spottableapp.com"
+  },
+  "homepage": "https://spottableapp.com/mcp/",
+  "repository": "https://github.com/dannolan/spottable-mcp"
+}

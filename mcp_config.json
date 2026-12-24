@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "spottable": {
+      "url": "https://api.spottableapp.com/v1/mcp"
+    }
+  }
+}
