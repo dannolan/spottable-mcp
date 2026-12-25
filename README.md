@@ -47,15 +47,19 @@ Add a custom remote MCP connector pointing to `https://api.spottableapp.com/v1/m
 
 ## Available Tools
 
+With an active Spottable trial or paid plan, you can search, read listings and inspect photos even if your AI credit balance is zero. Only a fresh Deep Dive uses a credit.
+
 | Tool | What it does | Credit usage |
 |---|---|---|
 | `account_status` | Check connected account, plan eligibility and shared credit balance | Free |
-| `search_marketplace` | Search Facebook Marketplace listings near a location (up to 20 cards) | 1 credit |
-| `get_listing` | Inspect full written details for one listing | 1 credit |
-| `get_listings` | Batch-inspect 2 to 10 listings | 1 credit per unique listing |
-| `get_listing_photos` | Fetch the full photo set for one listing | 1 credit |
-| `analyze_listing` | Run Spottable Deep Dive (local comps, condition/photo check, scam risk flags and draft message) | 1 credit (cached hits free) |
+| `search_marketplace` | Search Facebook Marketplace listings near a location (up to 20 cards) | 0 credits |
+| `get_listing` | Inspect full written details for one listing | 0 credits |
+| `get_listings` | Batch-inspect 2 to 10 listings | 0 credits |
+| `get_listing_photos` | Fetch the full photo set for one listing | 0 credits |
+| `analyze_listing` | Run Spottable Deep Dive (local comps, condition/photo check, scam risk flags and draft message) | 1 credit per fresh successful analysis, 0 for a matching cached result |
 | `submit_feedback` | Send private product feedback, bug reports or feature requests to the Spottable team | Free |
+
+Hourly limits per user: 100 searches, 200 listing actions and 10 feedback submissions. Each unique listing in a batch counts as one listing action. A single lookup, photo request or analysis also counts as one action. Check `account_status` for your credit balance and hourly limits. Successful search and listing responses show remaining calls and reset times in `usage.rateLimit`. If you hit a limit, the error gives the reset time in `resetsAt`.
 
 ## Access & Pricing
 

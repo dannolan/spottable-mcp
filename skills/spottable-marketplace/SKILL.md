@@ -5,13 +5,13 @@ description: Search Facebook Marketplace, shortlist real listings, inspect photo
 
 # Spottable Marketplace Workflow
 
-Use the Spottable MCP tools (`search_marketplace`, `get_listing`, `get_listings`, `get_listing_photos`, `analyze_listing`, `account_status`) in a shortlist-first sequence so every credit goes toward real candidates.
+With an active trial or paid plan, searches, listing details and photos use zero credits, even at a zero balance. Check `account_status` for hourly limits and remaining credits.
 
 ## Workflow
 
 1. **Shortlist with `search_marketplace`**
    - Pass a clear `query` and a human-readable `location` (for example `"Sydney, NSW"` or `"Austin, TX"`), plus `priceMin` / `priceMax` / `radiusKm` when the user gave a budget or distance.
-   - Filter out obvious dealers, parts-only posts, rentals, or wrong models from the returned cards before spending detail credits.
+   - Filter out obvious dealers, parts-only posts, rentals, or wrong models before using the hourly lookup allowance.
 
 2. **Inspect shortlisted candidates**
    - For 1 candidate, call `get_listing`.
